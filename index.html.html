@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BSD PROJECT | PT Blitar Sarana Data</title>
+<style>
+:root{--navy:#12345a;--blue:#1d5f9e;--bg:#f3f6fa;--ink:#172536;--muted:#718096;--line:#e5ebf2;--green:#16845b;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.app{display:flex;min-height:100vh}.side{width:245px;background:var(--navy);color:white;padding:24px 16px;flex-shrink:0}
+.brand{padding:4px 10px 26px;border-bottom:1px solid #ffffff25}.brand strong{font-size:21px;letter-spacing:.8px}.brand small{display:block;color:#c5d5e7;margin-top:4px;font-size:10px;letter-spacing:1.3px}
+.nav{margin-top:22px}.nav button{display:flex;width:100%;border:0;background:transparent;color:#d7e3ef;padding:12px;border-radius:9px;text-align:left;margin:4px 0;cursor:pointer;font-size:14px}.nav button.active,.nav button:hover{background:#ffffff1b;color:white}
+.main{flex:1;min-width:0}.top{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.top small{color:var(--muted)}.user{font-weight:600}.content{padding:28px;max-width:1300px;margin:auto}
+h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:24px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card span{color:var(--muted);font-size:12px}.metric{font-size:27px;font-weight:700;margin-top:8px}.metric.green{color:var(--green)}
+.panel{margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h2{font-size:16px;margin:0}
+.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:9px 13px;font-weight:600;cursor:pointer}.btn.secondary{background:#edf3f9;color:var(--blue)}.btn.edit{background:#0b6bcb;color:#fff;border:1px solid #0756a6}.btn.delete{background:#fff0f0;color:#a32929;border:1px solid #f0caca}.btn:disabled{opacity:.5;cursor:not-allowed}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project{border:1px solid var(--line);border-radius:11px;padding:16px}.project-title{font-weight:700;font-size:15px}.meta{color:var(--muted);font-size:12px;margin:4px 0 13px}
+.progress-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.bar{height:8px;background:#edf1f5;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:20px}
+.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#fff5df;color:var(--amber);white-space:nowrap}.tag.done{background:#e7f6ef;color:var(--green)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.modal-back{position:fixed;inset:0;background:#10243d80;display:none;align-items:center;justify-content:center;padding:16px}.modal{background:white;width:min(460px,100%);border-radius:14px;padding:22px}.modal h3{margin:0 0 16px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.notice{font-size:12px;color:#75551b;background:#fff8e8;border:1px solid #f4e5bd;padding:12px;border-radius:9px;margin-top:15px}
+@media(max-width:850px){.side{width:190px}.cards{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.content{padding:20px}}
+@media(max-width:600px){.app{display:block}.side{width:100%;padding:14px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;margin-top:10px}.nav button{white-space:nowrap;width:auto}.top{padding:0 16px}.content{padding:18px 14px}.cards{gap:9px}.card{padding:13px}.metric{font-size:22px}table{min-width:560px}.table-wrap{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><strong>BSD PROJECT</strong><small>PT BLITAR SARANA DATA</small><small style="margin-top:8px;color:#9fe5bf">VERSI 2.0 • EDIT AKTIF</small></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+    <button data-page="projects">▤ &nbsp; Daftar Planning</button>
+    <button data-page="tasks">☑ &nbsp; Checklist Pekerjaan</button>
+    <button data-page="team">♙ &nbsp; Pengguna</button>
+  </nav>
+</aside>
+<main class="main">
+  <header class="top"><div><strong id="pageTitle">Dashboard</strong><br><small>Monitoring progres pekerjaan perusahaan</small></div><div class="user">Admin BSD</div></header>
+  <section class="content">
+    <div id="dashboardPage">
+      <h1>Dashboard Proyek</h1><p class="sub">Pantau planning, persyaratan, dan progres pekerjaan PT Blitar Sarana Data.</p>
+      <div class="cards">
+        <div class="card"><span>Total planning</span><div class="metric" id="totalProjects">1</div></div>
+        <div class="card"><span>Total pekerjaan</span><div class="metric" id="totalTasks">5</div></div>
+        <div class="card"><span>Pekerjaan selesai</span><div class="metric green" id="doneTasks">0</div></div>
+        <div class="card"><span>Belum selesai</span><div class="metric" id="openTasks">5</div></div>
+      </div>
+      <div class="panel"><div class="panel-head"><h2>Progres setiap planning</h2><button class="btn" onclick="openModal('project')">+ Tambah planning</button></div><div id="projectCards" class="projects"></div></div>
+      <div class="panel"><div class="panel-head"><h2>Pekerjaan terbaru</h2><button class="btn secondary" onclick="showPage('tasks')">Lihat semua</button></div><div class="table-wrap"><table><thead><tr><th>Pekerjaan</th><th>Planning</th><th>PIC</th><th>Status</th></tr></thead><tbody id="recentTasks"></tbody></table></div></div>
+      <div class="notice"><strong>Catatan prototipe:</strong> data pada versi awal ini tersimpan di browser perangkat ini saja. Belum menjadi database bersama dan belum aman untuk dipakai tim. Tahap berikutnya adalah menghubungkan database online, login, dan penyimpanan file.</div>
+    </div>
+    <div id="projectsPage" hidden><h1>Daftar Planning</h1><p class="sub">Tambahkan target atau proyek baru kapan saja.</p><div class="panel"><div class="panel-head"><h2>Semua planning</h2><button class="btn" onclick="openModal('project')">+ Tambah planning</button></div><div id="allProjects" class="projects"></div></div></div>
+    <div id="tasksPage" hidden><h1>Checklist Pekerjaan</h1><p class="sub">Daftar persyaratan, PIC, tenggat waktu, dan status pekerjaan.</p><div class="panel"><div class="panel-head"><h2>Semua pekerjaan</h2><button class="btn" onclick="openModal('task')">+ Tambah pekerjaan</button></div><div class="table-wrap"><table><thead><tr><th>Checklist</th><th>Planning</th><th>PIC</th><th>Deadline</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="allTasks"></tbody></table></div></div></div>
+    <div id="teamPage" hidden><h1>Pengguna</h1><p class="sub">Pengaturan akun dan hak akses anggota perusahaan.</p><div class="panel"><h2>Rencana hak akses</h2><p>Admin/Direktur: mengelola seluruh planning, pekerjaan, dan akun.</p><p>Manajer/PIC: memantau pekerjaan tim dan memperbarui progres.</p><p>Karyawan: melihat tugas sendiri, memperbarui status, dan mengunggah bukti.</p><div class="notice">Fitur akun, login, dan pengaturan hak akses akan diaktifkan setelah database online disiapkan. Pada versi prototipe ini, tombol Edit dan Hapus sudah tersedia.</div></div></div>
+  </section>
+</main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><h3 id="modalTitle">Tambah</h3><form id="entryForm"></form></div></div>
+<script>
+const seedProjects=[{id:1,name:"Pendaftaran JARTAPLOK",desc:"Persiapan persyaratan dan pengajuan pendaftaran"}];
+const seedTasks=[
+{id:1,project:1,name:"Persiapan dokumen legalitas",pic:"",deadline:"",status:"Belum mulai"},
+{id:2,project:1,name:"Persiapan persyaratan teknis",pic:"",deadline:"",status:"Belum mulai"},
+{id:3,project:1,name:"Persiapan infrastruktur",pic:"",deadline:"",status:"Belum mulai"},
+{id:4,project:1,name:"Persiapan administrasi",pic:"",deadline:"",status:"Belum mulai"},
+{id:5,project:1,name:"Pengajuan pendaftaran",pic:"",deadline:"",status:"Belum mulai"}];
+let projects=JSON.parse(localStorage.getItem("bsd_projects")||"null")||seedProjects;
+let tasks=JSON.parse(localStorage.getItem("bsd_tasks")||"null")||seedTasks;
+const save=()=>{localStorage.setItem("bsd_projects",JSON.stringify(projects));localStorage.setItem("bsd_tasks",JSON.stringify(tasks));render()};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const projectName=id=>projects.find(p=>p.id===id)?.name||"-";
+function projectCard(p){let list=tasks.filter(t=>t.project===p.id),done=list.filter(t=>t.status==="Selesai").length,pct=list.length?Math.round(done/list.length*100):0;return `<div class="project"><div class="panel-head"><div class="project-title">${esc(p.name)}</div><span class="tag">${list.length} pekerjaan</span></div><div class="meta">${esc(p.desc||"")}</div><div class="progress-row"><span>Progres</span><strong>${pct}%</strong></div><div class="bar"><i style="width:${pct}%"></i></div><div class="actions"><button class="btn edit" onclick="editProject(${p.id})">Edit planning</button><button class="btn delete" onclick="deleteProject(${p.id})">Hapus</button></div></div>`}
+function statusTag(s){return `<span class="tag ${s==="Selesai"?"done":""}">${esc(s)}</span>`}
+function render(){
+let done=tasks.filter(t=>t.status==="Selesai").length;
+document.getElementById("totalProjects").textContent=projects.length;document.getElementById("totalTasks").textContent=tasks.length;document.getElementById("doneTasks").textContent=done;document.getElementById("openTasks").textContent=tasks.length-done;
+document.getElementById("projectCards").innerHTML=projects.map(projectCard).join("")||'<div class="empty">Belum ada planning.</div>';
+document.getElementById("allProjects").innerHTML=projects.map(projectCard).join("")||'<div class="empty">Belum ada planning.</div>';
+let rows=tasks.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(projectName(t.project))}</td><td>${esc(t.pic||"-")}</td><td>${esc(t.deadline||"-")}</td><td>${statusTag(t.status)}</td><td><button class="btn edit" onclick="editTask(${t.id})">Edit</button> <button class="btn secondary" onclick="cycleStatus(${t.id})">Ubah status</button> <button class="btn delete" onclick="deleteTask(${t.id})">Hapus</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">Belum ada pekerjaan.</td></tr>';
+document.getElementById("allTasks").innerHTML=rows;
+document.getElementById("recentTasks").innerHTML=tasks.slice(-5).reverse().map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(projectName(t.project))}</td><td>${esc(t.pic||"-")}</td><td>${statusTag(t.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">Belum ada pekerjaan.</td></tr>';
+}
+function editProject(id){
+ const p=projects.find(x=>x.id===id); if(!p)return;
+ const form=document.getElementById("entryForm"); document.getElementById("modalTitle").textContent="Edit planning";
+ form.innerHTML=`<div class="field"><label>Nama planning</label><input name="name" required value="${esc(p.name)}"></div><div class="field"><label>Keterangan</label><input name="desc" value="${esc(p.desc||"")}"></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Batal</button><button class="btn">Simpan perubahan</button></div>`;
+ form.onsubmit=e=>{e.preventDefault();let d=new FormData(form);p.name=d.get("name");p.desc=d.get("desc");closeModal();save()};
+ document.getElementById("modalBack").style.display="flex";
+}
+function editTask(id){
+ const t=tasks.find(x=>x.id===id); if(!t)return;
+ const form=document.getElementById("entryForm"); document.getElementById("modalTitle").textContent="Edit pekerjaan";
+ form.innerHTML=`<div class="field"><label>Nama pekerjaan / persyaratan</label><input name="name" required value="${esc(t.name)}"></div><div class="field"><label>Planning</label><select name="project">${projects.map(p=>`<option value="${p.id}" ${p.id===t.project?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div><div class="field"><label>Penanggung jawab (PIC)</label><input name="pic" value="${esc(t.pic||"")}"></div><div class="field"><label>Deadline</label><input name="deadline" type="date" value="${esc(t.deadline||"")}"></div><div class="field"><label>Status</label><select name="status">${["Belum mulai","Sedang dikerjakan","Menunggu","Selesai"].map(x=>`<option ${x===t.status?"selected":""}>${x}</option>`).join("")}</select></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Batal</button><button class="btn">Simpan perubahan</button></div>`;
+ form.onsubmit=e=>{e.preventDefault();let d=new FormData(form);t.name=d.get("name");t.project=Number(d.get("project"));t.pic=d.get("pic");t.deadline=d.get("deadline");t.status=d.get("status");closeModal();save()};
+ document.getElementById("modalBack").style.display="flex";
+}
+function deleteTask(id){if(!confirm("Hapus pekerjaan ini? Tindakan ini tidak bisa dibatalkan."))return;tasks=tasks.filter(t=>t.id!==id);save()}
+function deleteProject(id){if(tasks.some(t=>t.project===id)){alert("Planning ini masih memiliki pekerjaan. Hapus atau pindahkan pekerjaannya terlebih dahulu.");return}if(!confirm("Hapus planning ini?"))return;projects=projects.filter(p=>p.id!==id);save()}
+function cycleStatus(id){let t=tasks.find(x=>x.id===id),s=["Belum mulai","Sedang dikerjakan","Menunggu","Selesai"];t.status=s[(s.indexOf(t.status)+1)%s.length];save()}
+function showPage(page){["dashboard","projects","tasks","team"].forEach(p=>document.getElementById(p+"Page").hidden=p!==page);document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("pageTitle").textContent=({dashboard:"Dashboard",projects:"Daftar Planning",tasks:"Checklist Pekerjaan",team:"Pengguna"})[page]}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function openModal(type){
+let form=document.getElementById("entryForm");document.getElementById("modalTitle").textContent=type==="project"?"Tambah planning baru":"Tambah pekerjaan";
+let fields=type==="project"?`<div class="field"><label>Nama planning</label><input name="name" required placeholder="Contoh: Pendaftaran JARTAPLOK"></div><div class="field"><label>Keterangan</label><input name="desc" placeholder="Ringkasan target"></div>`:
+`<div class="field"><label>Nama pekerjaan / persyaratan</label><input name="name" required placeholder="Masukkan pekerjaan"></div><div class="field"><label>Planning</label><select name="project" required>${projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div><div class="field"><label>Penanggung jawab (PIC)</label><input name="pic" placeholder="Nama PIC"></div><div class="field"><label>Deadline</label><input name="deadline" type="date"></div>`;
+form.innerHTML=fields+`<div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Batal</button><button class="btn">Simpan</button></div>`;
+form.onsubmit=e=>{e.preventDefault();let d=new FormData(form);if(type==="project")projects.push({id:Date.now(),name:d.get("name"),desc:d.get("desc")});else tasks.push({id:Date.now(),project:Number(d.get("project")),name:d.get("name"),pic:d.get("pic"),deadline:d.get("deadline"),status:"Belum mulai"});closeModal();save()};
+document.getElementById("modalBack").style.display="flex";
+}
+function closeModal(){document.getElementById("modalBack").style.display="none"}
+document.getElementById("modalBack").addEventListener("click",e=>{if(e.target.id==="modalBack")closeModal()});
+render();
+</script>
+</body></html>
